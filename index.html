@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva Melhor - Saúde e Longevidade</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f9f4;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: #ffffff;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .navbar button {
+            background: #e8f5e9;
+            border: 2px solid #2e7d32;
+            color: #1b5e20;
+            padding: 10px 15px;
+            margin: 0 5px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .navbar button.active {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* Estilo da Miniatura do Vídeo */
+        .video-thumb-container {
+            position: relative;
+            width: 150px; /* Tamanho reduzido inicial */
+            margin: 20px auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .video-thumb-container:hover { transform: scale(1.05); }
+
+        .thumb-image {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #2e7d32;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(46, 125, 50, 0.9);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* Modal do Vídeo (Abre grande) */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-modal-content {
+            width: 90%;
+            max-width: 350px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 177.77%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+
+        /* Card Único: Saúde Plena */
+        .curso-card {
+            background: white;
+            border: 3px solid #ff9800;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .preco { font-size: 40px; color: #e65100; font-weight: bold; margin: 15px 0; }
+
+        .botao-acao {
+            display: block; width: 100%;
+            background: #2e7d32; color: white;
+            padding: 20px; font-size: 22px; font-weight: bold;
+            border-radius: 15px; border: none; text-decoration: none;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button onclick="mudarAba('inicio')" id="btn-inicio" class="active">Início</button>
+        <button onclick="mudarAba('cursos')" id="btn-cursos">Conhecer o Curso</button>
+    </nav>
+
+    <div class="container">
+        
+        <section id="inicio" class="tab-content active">
+            <h1 style="color:#1b5e20;">Viva com mais disposição e saúde</h1>
+            <p style="font-size: 18px;">Toque no vídeo abaixo para ver uma mensagem especial para você:</p>
+            
+            <div class="video-thumb-container" onclick="abrirVideo()">
+                <img src="https://via.placeholder.com/150x266/e8f5e9/1b5e20?text=ASSISTIR" class="thumb-image" alt="Assistir vídeo">
+                <div class="play-button-overlay">▶</div>
+            </div>
+
+            <p style="font-size: 16px; color: #666;">Clique no vídeo para ampliar</p>
+            
+            <button class="botao-acao" onclick="mudarAba('cursos')" style="margin-top:20px;">VER DETALHES DO CURSO</button>
+        </section>
+
+        <section id="cursos" class="tab-content">
+            <div class="curso-card">
+                <span style="background:#ff9800; color:white; padding:5px 15px; border-radius:50px; font-weight:bold;">OFERTA EXCLUSIVA</span>
+                <h2 style="font-size: 30px; margin: 15px 0;">Curso Saúde Plena</h2>
+                <p style="font-size: 20px;">Acesso vitalício a <strong>14 aulas práticas</strong> exclusivas para melhorar sua qualidade de vida.</p>
+                
+                <div class="preco">R$ 12,00</div>
+                
+                <a href="SEU_LINK_DE_PAGAMENTO_AQUI" class="botao-acao">GARANTIR MINHA VAGA</a>
+                <p style="margin-top:15px; font-size: 14px; color: #777;">🔒 Pagamento Seguro & Satisfação Garantida</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="modalVideo" class="video-modal" onclick="fecharVideoExterno(event)">
+        <div class="video-modal-content">
+            <span class="close-modal" onclick="fecharVideo()">&times; FECHAR</span>
+            <div class="video-container">
+                <iframe src="https://app.heygen.com/embeds/e375aeb3059843ee9d9e6e8eacd263ca" allow="fullscreen; autoplay"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mudarAba(id) {
+            document.querySelectorAll('.tab-content').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.navbar button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-' + id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function abrirVideo() {
+            document.getElementById('modalVideo').style.display = 'flex';
+        }
+
+        function fecharVideo() {
+            document.getElementById('modalVideo').style.display = 'none';
+        }
+
+        function fecharVideoExterno(event) {
+            if (event.target.id === 'modalVideo') fecharVideo();
+        }
+    </script>
+</body>
+</html>
